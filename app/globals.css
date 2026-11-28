@@ -4472,6 +4472,94 @@ html.ember-cursor-active * {
   }
 }
 
+/* ── Starting-point reflections (Rediscovering Fulfillment, Exploring Your
+   Potential, Finding Your Next Direction) ──
+   Opt-in additions only: every rule below targets a class or combination the
+   original five topic pages never render, so their appearance is unchanged. */
+
+/* Several introductory paragraphs */
+.reflection-intro + .reflection-intro {
+  margin-top: 1rem;
+}
+
+/* Question box: bold question, regular-weight prompt directly beneath it */
+.reflection-questions--detailed .reflection-question + .reflection-question {
+  margin-top: clamp(1.9rem, 3.5vw, 2.4rem);
+}
+
+.reflection-questions--detailed .reflection-question::marker {
+  color: var(--navy);
+  font-weight: 600;
+}
+
+.reflection-question-text {
+  color: var(--navy);
+  display: block;
+  font-weight: 600;
+  line-height: 1.55;
+}
+
+.reflection-question-prompt {
+  color: var(--mid-navy);
+  display: block;
+  font-size: clamp(1.08rem, 1.3vw, 1.15rem);
+  font-weight: 400;
+  line-height: 1.7;
+  margin-top: 0.45rem;
+}
+
+/* Sentence completion: set apart with the site's serif italic and a fine
+   rule, not a new panel — the lavender box stays the page's only surface. */
+.reflection-completion {
+  border-left: 2px solid var(--lavender);
+  margin: 1.1rem 0 1.4rem;
+  padding: 0.15rem 0 0.15rem clamp(1.1rem, 3vw, 1.5rem);
+}
+
+.reflection-completion-sentence {
+  color: var(--navy);
+  font-family: var(--serif);
+  font-size: clamp(1.32rem, 2.2vw, 1.55rem);
+  font-style: italic;
+  line-height: 1.45;
+  margin: 0;
+}
+
+.reflection-completion-sentence + .reflection-completion-sentence {
+  margin-top: 0.8rem;
+}
+
+/* Closing invitation: understated text link set after the reflection and
+   before the quieter return link. Navy text keeps WCAG AA contrast (~14:1 on
+   the page background); the heavier weight and the coral underline mark it
+   as the primary link. */
+.reflection-invitation {
+  margin-top: clamp(3rem, 5.5vw, 3.75rem);
+}
+
+.reflection-invitation-link-wrap {
+  margin: 0.7rem 0 0;
+}
+
+.reflection-invitation-link {
+  border-bottom: 2px solid var(--ember);
+  color: var(--navy);
+  font-size: clamp(1.05rem, 0.5vw + 0.95rem, 1.15rem);
+  font-weight: 600;
+  padding-bottom: 3px;
+  text-decoration: none;
+  transition: border-color var(--t-quick);
+}
+
+.reflection-invitation-link:hover,
+.reflection-invitation-link:focus-visible {
+  border-bottom-color: var(--navy);
+}
+
+.reflection-invitation + .reflection-return {
+  margin-top: clamp(1.75rem, 3vw, 2.25rem);
+}
+
 /* Hero CTA group + audio placeholder */
 .hero-copy-promise {
   margin-top: 1rem;
