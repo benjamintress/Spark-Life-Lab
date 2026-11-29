@@ -133,7 +133,7 @@ export default function RootLayout({
   return (
     <html lang="en" className={`${serif.variable} ${sans.variable}`}>
       <head>
-        <link rel="mask-icon" href="/favicon.svg?v=3" color="#ef7c62" />
+        <link rel="mask-icon" href="/favicon.svg?v=4" color="#ef7c62" />
         <script
           type="application/ld+json"
           dangerouslySetInnerHTML={{ __html: JSON.stringify(organizationJsonLd) }}
