@@ -181,7 +181,7 @@ test("page titles do not repeat the brand the layout template already appends", 
 });
 
 test("conversion and placeholder routes keep their noindex state", () => {
-  const expectNoindex = ["/identity-lab/waitlist/", "/legal-note/", "/resources/"];
+  const expectNoindex = ["/identity-lab/waitlist/", "/identity-lab/overview/", "/legal-note/", "/resources/"];
   for (const route of expectNoindex) {
     const page = contentPages.find((p) => p.route === route);
     assert.ok(page, `${route} should exist`);

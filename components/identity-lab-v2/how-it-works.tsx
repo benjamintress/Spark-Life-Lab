@@ -1,6 +1,10 @@
 "use client";
 
+import Image from "next/image";
+import { pageview } from "@vercel/analytics";
 import { useId, useState } from "react";
+
+import { OVERVIEW_PAGE, OVERVIEW_PDF } from "@/lib/identity-lab-overview";
 
 // Identity Lab V2 — Section 5 "How it works" (approved design: Revision B).
 // Mid Navy section. Part A: two columns (introduction | three facts). Part B: compact practical-questions accordion.
@@ -52,7 +56,7 @@ export function HowItWorks() {
   const base = useId();
 
   return (
-    <section className="s5" aria-labelledby="s5-heading">
+    <section id="how-it-works" className="s5" aria-labelledby="s5-heading">
       <div className="s5-inner">
         {/* Level 1 + 2 — introduction and the essentials */}
         <div className="s5-row s5-top">
@@ -78,6 +82,33 @@ export function HowItWorks() {
                 </div>
               ))}
             </dl>
+
+            {/* Program overview download — flyer Version C (v3), direct download, no form */}
+            <a
+              className="s5-download"
+              href={OVERVIEW_PDF.href}
+              download={OVERVIEW_PDF.fileName}
+              onClick={() => pageview({ route: OVERVIEW_PAGE, path: OVERVIEW_PAGE })}
+            >
+              <Image
+                className="s5-download-thumb"
+                src="/images/identity-lab-v2/flyer-preview.webp"
+                alt=""
+                width={750}
+                height={886}
+                sizes="96px"
+              />
+              <span className="s5-download-text">
+                <span className="s5-download-title">The Identity Lab on two pages</span>
+                <span className="s5-download-sub">To read later or share with someone.</span>
+                <span className="s5-download-link">
+                  Download PDF <span className="s5-download-meta">· {OVERVIEW_PDF.size}</span>
+                  <svg className="s5-download-icon" viewBox="0 0 16 16" width="15" height="15" aria-hidden="true">
+                    <path d="M8 2.5v8M4.5 7.5 8 11l3.5-3.5M3 13.5h10" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" />
+                  </svg>
+                </span>
+              </span>
+            </a>
           </div>
         </div>
 
@@ -109,11 +140,6 @@ export function HowItWorks() {
               );
             })}
           </ul>
-          {/*
-            FUTURE (not active): when the two-page Identity Lab program guide (PDF) exists, add a quiet secondary link
-            here, after the practical information and the questions:  "Download the Identity Lab Program Guide →"
-            pointing at the real file in /public. Do not render a link or button until the PDF exists.
-          */}
         </div>
       </div>
     </section>

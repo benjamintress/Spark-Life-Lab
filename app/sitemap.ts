@@ -5,6 +5,7 @@ export const dynamic = "force-static";
 
 // Only publicly indexable routes belong here. Deliberately excluded:
 //   /identity-lab/waitlist/  — conversion-only, noindex
+//   /identity-lab/overview/  — PDF download page (counts downloads), noindex
 //   /legal-note/             — noindex
 //   /resources/              — noindex until the essay library is published
 //   /impressum/, /clarity-check/, /terms-of-use/ — 308 redirects

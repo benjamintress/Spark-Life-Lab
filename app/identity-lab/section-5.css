@@ -30,6 +30,7 @@
   background: var(--s5-bg);
   color: var(--s5-paper);
   padding: clamp(3.25rem, 5vw, 4.5rem) 0 clamp(3rem, 4.5vw, 4rem);
+  scroll-margin-top: 4.5rem; /* #how-it-works anchor clears the sticky navigation */
 }
 .s5-inner { width: min(var(--max, 1120px), 100% - 2 * 5vw); margin: 0 auto; }
 .s5-visually-hidden {
@@ -110,4 +111,41 @@
   .s5-acc-btn { min-height: 56px; }
   .s5-acc-panel { padding-right: 0; }
   .s5-acc-panel p { max-width: none; }
+}
+
+/* Program overview download (flyer C) — sits under the three facts, same rule rhythm.
+   Text stays Paper (AA on Mid Navy); Ember is used only for the small decorative arrow line. */
+.s5-download {
+  display: flex; align-items: center; gap: 1.25rem;
+  margin-top: 1.6rem; padding: 1.15rem 1.25rem 1.15rem 1rem;
+  border: 1px solid var(--s5-rule);
+  color: var(--s5-paper); text-decoration: none;
+  transition: background-color 0.2s ease, border-color 0.2s ease;
+}
+.s5-download:hover { background: rgba(254, 253, 248, 0.06); border-color: rgba(254, 253, 248, 0.55); }
+.s5-download:focus-visible { outline: 2px solid var(--s5-paper); outline-offset: 3px; }
+.s5-download-thumb { flex: none; width: 84px; height: auto; transition: transform 0.25s ease; }
+.s5-download:hover .s5-download-thumb { transform: translateY(-3px) rotate(-1.5deg); }
+.s5-download-text { display: flex; flex-direction: column; gap: 0.2rem; min-width: 0; }
+.s5-download-title {
+  font-family: var(--serif); font-size: clamp(1.2rem, 0.6vw + 1.05rem, 1.35rem); font-weight: 500; line-height: 1.2;
+}
+.s5-download-sub { color: var(--s5-soft); font-size: 0.95rem; line-height: 1.45; }
+.s5-download-link {
+  display: inline-flex; align-items: center; gap: 0.45rem; margin-top: 0.45rem;
+  font-size: 0.82rem; font-weight: 600; letter-spacing: 0.14em; text-transform: uppercase;
+}
+.s5-download-meta { color: var(--s5-soft); font-weight: 500; letter-spacing: 0.06em; text-transform: none; font-size: 0.85rem; }
+/* download glyph: Paper line icon (arrow into tray) */
+.s5-download-icon { flex: none; margin-left: 0.15rem; }
+.s5-download:hover .s5-download-icon { animation: s5-nudge 0.6s ease; }
+@keyframes s5-nudge { 50% { transform: translateY(2px); } }
+@media (prefers-reduced-motion: reduce) {
+  .s5-download-thumb, .s5-download { transition: none; }
+  .s5-download:hover .s5-download-thumb { transform: none; }
+  .s5-download:hover .s5-download-icon { animation: none; }
+}
+@media (max-width: 860px) {
+  .s5-download { margin-top: 1.4rem; }
+  .s5-download-thumb { width: 72px; }
 }
