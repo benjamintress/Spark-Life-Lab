@@ -92,13 +92,14 @@ export const FOUNDER_PROFILES: readonly FounderProfile[] = [
     linkedinUrl: "https://www.linkedin.com/in/scotteburton/",
     linkedinLabel: "Scott E. Burton on LinkedIn (opens in new tab)",
     photo: {
-      // TEMPORARY genuine photo (Desktop › Scott › Scott_2426_Wand_breit.jpg — only 600 px; replace with a larger image)
-      src: "/images/our-story/founder-scott-profile.jpg",
-      width: 480,
-      height: 600,
-      alt: "Scott E. Burton, smiling, in glasses and a light blue shirt.",
+      // 30 Nov 2026: Scott-003.jpg (1459 × 2576), 4:5 crop matching Gunther's framing; a wall socket at the
+      // lower left was removed (plain wall filled in, person untouched). "Temporary" caption removed 30 Nov 2026.
+      src: "/images/our-story/founder-scott-profile-v2.jpg",
+      width: 960,
+      height: 1200,
+      alt: "Scott E. Burton, smiling, in glasses and a navy T-shirt, standing by a light wall.",
       focus: "50% 30%",
-      temporary: true,
+      temporary: false,
     },
   },
 ];

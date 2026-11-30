@@ -9,7 +9,7 @@ import Link from "next/link";
 //   Bärbel  — IMG_1136_zweiter_Schritt_v2.jpeg (tree-bark portrait, 24 Nov 2026), zoomed out ~15%: bark above and
 //             at the sides added from IMG_1133 (same tree and session), person unchanged; 4:3
 //   Gunther — IMG_0918.JPG (corrugated-metal portrait, 24 Nov 2026; 4:3 crop of the 2576 × 1717 file; temporary)
-//   Scott   — Scott--2026.jpg (1254 px square original; temporary, to be replaced)
+//   Scott   — Scott-002.jpg (waterfall, 577 × 715 original, 30 Nov 2026; 4:3 crop; temporary, to be replaced)
 // To replace a photo later, swap the file and, if needed, adjust objectPosition. Other pages are unaffected.
 
 const FOUNDERS = [
@@ -28,10 +28,10 @@ const FOUNDERS = [
     objectPosition: "50% 50%",
   },
   {
-    src: "/images/identity-lab-v2/founder-scott-wide.jpg",
+    src: "/images/identity-lab-v2/founder-scott-waterfall.jpg",
     alt: "Scott E. Burton",
-    width: 1254,
-    height: 940,
+    width: 1440,
+    height: 1080,
     objectPosition: "50% 50%",
   },
 ];
