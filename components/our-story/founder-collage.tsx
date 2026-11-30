@@ -168,7 +168,7 @@ export const FOUNDER_PERSONAL_PHOTOS: readonly PersonalPhoto[] = [
   {
     id: "scott",
     name: "Scott",
-    src: "/images/our-story/founder-scott-personal.jpg", // 28 Nov 2026: PRELIMINARY (from a 944 px screenshot); replace with a larger file
+    src: "/images/our-story/founder-scott-personal-v2.jpg", // 30 Nov 2026: from Scott's 1024 px original (Scott-ipic-1.jpg), same crop as the preliminary version
     width: 640,
     height: 1280,
     alt: "Scott E. Burton, holding a folded umbrella, under an arch of holiday lights with the word joy behind him.",
