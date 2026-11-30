@@ -1,6 +1,7 @@
 "use client";
 
 import Link from "next/link";
+import { HashLink } from "@/components/hash-link";
 import Image from "next/image";
 import { site, legalItems } from "@/data/site";
 
@@ -54,7 +55,7 @@ export function SiteFooter() {
         <div>
           <p className="footer-heading">Explore</p>
           <ul className="footer-links">
-            <li><Link href="/#clarity-check">Clarity Check</Link></li>
+            <li><HashLink href="/#clarity-check">Clarity Check</HashLink></li>
             <li><Link href="/identity-lab/">Identity Lab</Link></li>
             <li><Link href="/about/">Our Story</Link></li>
           </ul>

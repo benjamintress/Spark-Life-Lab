@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import Link from "next/link";
+import { HashLink } from "@/components/hash-link";
 import Image from "next/image";
 import { Reveal } from "@/components/motion/reveal";
 import { HeroAudio } from "@/components/hero-audio";
@@ -92,9 +93,9 @@ export default function Home() {
             <div className="hero-actions">
               <div className="hero-cta-group">
                 <p className="hero-cta-intro">Start here for free:</p>
-                <Link className="button button-primary" href="#clarity-check">
+                <HashLink className="button button-primary" href="#clarity-check">
                   Take the Midlife Clarity Check →
-                </Link>
+                </HashLink>
                 <HeroAudio
                   label="Get to know us — listen to our 5-minute audio"
                   src="/audio/sll-get-to-know-us.m4a"
@@ -292,9 +293,9 @@ export default function Home() {
           </div>
 
           <div className="plan-cta">
-            <Link className="button button-primary" href="#clarity-check">
+            <HashLink className="button button-primary" href="#clarity-check">
               Take the Midlife Clarity Check →
-            </Link>
+            </HashLink>
           </div>
         </div>
       </Reveal>
@@ -433,9 +434,9 @@ export default function Home() {
             You don&rsquo;t have to reinvent your life. You can begin by discovering what you want
             from it now.
           </p>
-          <Link className="button button-primary closing-cta" href="#clarity-check">
+          <HashLink className="button button-primary closing-cta" href="#clarity-check">
             Take the Midlife Clarity Check →
-          </Link>
+          </HashLink>
         </div>
       </Reveal>
 

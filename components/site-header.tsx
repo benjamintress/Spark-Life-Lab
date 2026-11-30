@@ -1,6 +1,7 @@
 "use client";
 
 import Link from "next/link";
+import { HashLink } from "@/components/hash-link";
 import Image from "next/image";
 import { usePathname } from "next/navigation";
 import { useEffect, useState, type MouseEvent } from "react";
@@ -56,9 +57,9 @@ export function SiteHeader() {
         ))}
       </nav>
 
-      <Link className="header-cta" href="/#clarity-check">
+      <HashLink className="header-cta" href="/#clarity-check">
         Take the Midlife Clarity Check →
-      </Link>
+      </HashLink>
 
       <button
         className="menu-toggle"
@@ -90,13 +91,13 @@ export function SiteHeader() {
               {item.label}
             </Link>
           ))}
-          <Link
+          <HashLink
             className="mobile-nav-cta"
             href="/#clarity-check"
             onClick={() => setMenuOpen(false)}
           >
             Take the Midlife Clarity Check →
-          </Link>
+          </HashLink>
         </nav>
       </div>
     </header>
