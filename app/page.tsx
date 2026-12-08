@@ -97,8 +97,8 @@ export default function Home() {
                   Take the Midlife Clarity Check →
                 </HashLink>
                 <HeroAudio
-                  label="Get to know us — listen to our 5-minute audio"
-                  src="/audio/sll-get-to-know-us.m4a"
+                  label="Get to know us — listen to our short audio"
+                  src="/audio/sll-audio-intro-v2.mp3"
                   title="Get to know us"
                   subtitle="SparkLifeLab"
                 />
