@@ -58,7 +58,7 @@ export function IdentityLabWaitlist() {
 
       <p className="il-cta-support">
         Questions? Contact us at{" "}
-        <a href="mailto:hello@spark-life-lab.com">hello@spark-life-lab.com</a>.
+        <a href="mailto:hello@sparklifelab.com">hello@sparklifelab.com</a>.
       </p>
     </div>
   );

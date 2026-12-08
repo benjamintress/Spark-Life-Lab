@@ -24,7 +24,7 @@ export function IdentityLabV2Waitlist() {
         We&rsquo;ll only email you about the Identity Lab and related SparkLifeLab updates. You can unsubscribe at any time.
       </p>
       <p className="s7-contact">
-        Questions? Contact us at <a href="mailto:hello@spark-life-lab.com">hello@spark-life-lab.com</a>.
+        Questions? Contact us at <a href="mailto:hello@sparklifelab.com">hello@sparklifelab.com</a>.
       </p>
     </div>
   );

@@ -264,7 +264,7 @@ export default function CookiePolicyPage() {
             United States
           </address>
           <p>
-            Email: <a href="mailto:hello@spark-life-lab.com">hello@spark-life-lab.com</a>
+            Email: <a href="mailto:hello@sparklifelab.com">hello@sparklifelab.com</a>
           </p>
         </section>
       </div>

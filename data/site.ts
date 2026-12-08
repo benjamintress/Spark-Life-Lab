@@ -4,8 +4,7 @@ export const site = {
   tagline: "Ignite Your Best Life — On Purpose",
   domain: "sparklifelab.com",
   url: "https://sparklifelab.com",
-  // Email stays on spark-life-lab.com until the separate Zoho mail migration.
-  email: "hello@spark-life-lab.com",
+  email: "hello@sparklifelab.com",
   year: 2026,
 };
 

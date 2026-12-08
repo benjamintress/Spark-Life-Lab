@@ -4,7 +4,7 @@
 // dates are final, the checkout link is wired up, and the $595 price is approved.
 
 // TODO: point this at the real checkout / enrollment URL before going live.
-const ENROLL_CHECKOUT_HREF = "mailto:hello@spark-life-lab.com?subject=Identity%20Lab%20enrollment";
+const ENROLL_CHECKOUT_HREF = "mailto:hello@sparklifelab.com?subject=Identity%20Lab%20enrollment";
 
 // TODO: replace with the confirmed cohort dates before activating Block A.
 const NEXT_COHORT = "[START DATE–END DATE]";
@@ -44,8 +44,8 @@ export function IdentityLabEnrollmentOpen() {
 
       <p className="il-cta-support">
         Questions?{" "}
-        <a href="mailto:hello@spark-life-lab.com">
-          Email us at hello@spark-life-lab.com
+        <a href="mailto:hello@sparklifelab.com">
+          Email us at hello@sparklifelab.com
         </a>
       </p>
     </div>

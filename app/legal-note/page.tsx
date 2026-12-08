@@ -49,8 +49,8 @@ export default function LegalNotePage() {
             <h2>Contact</h2>
             <p>
               Email:{" "}
-              <a href="mailto:hello@spark-life-lab.com">
-                hello@spark-life-lab.com
+              <a href="mailto:hello@sparklifelab.com">
+                hello@sparklifelab.com
               </a>
               <br />
               Website:{" "}
@@ -95,8 +95,8 @@ export default function LegalNotePage() {
               Wake Forest, NC 27587-3934<br />
               United States<br />
               Email:{" "}
-              <a href="mailto:hello@spark-life-lab.com">
-                hello@spark-life-lab.com
+              <a href="mailto:hello@sparklifelab.com">
+                hello@sparklifelab.com
               </a>
             </p>
           </div>
