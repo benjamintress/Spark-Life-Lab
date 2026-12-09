@@ -24,12 +24,14 @@ const resources = [
     description:
       "Your life works on paper, but something no longer quite fits? Six questions help you see where you stand and what deserves your attention next.",
     href: "/resources/midlife-clarity-check/",
+    cta: "Take the check",
   },
   {
     title: "Your Year in Seven Pictures",
     description:
       "Most year-end reviews ask what you achieved. This one asks what you loved, and what you want more of next year.",
     href: WORKSHEET_PAGE,
+    cta: "Get the worksheet",
   },
 ];
 
@@ -50,7 +52,7 @@ export default function ResourcesPage() {
                     <h2 className="resource-card-title">{resource.title}</h2>
                     <p className="resource-card-text">{resource.description}</p>
                     <span className="resource-card-link" aria-hidden="true">
-                      Learn more →
+                      {resource.cta} →
                     </span>
                   </Link>
                 </li>

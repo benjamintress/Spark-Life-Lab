@@ -18,6 +18,8 @@ test("resources index lists the two resources and stays out of navigation", () =
   assert.match(index, /title: "Your Year in Seven Pictures"/);
   assert.match(index, /\/resources\/midlife-clarity-check\//);
   assert.match(index, /WORKSHEET_PAGE/);
+  assert.match(index, /cta: "Take the check"/);
+  assert.match(index, /cta: "Get the worksheet"/);
   assert.doesNotMatch(nav, /href: "\/resources\/"/);
 });
 
