@@ -42,7 +42,7 @@ export default function ResourcesPage() {
       <main className="resources-page">
         <section className="resources-section">
           <div className="resources-inner">
-            <p className="eyebrow">Resources</p>
+            <p className="eyebrow">Start where you are</p>
             <h1 className="resources-title">Free resources</h1>
 
             <ul className="resources-list">
