@@ -23,6 +23,7 @@ test("resources index lists the two resources and stays out of navigation", () =
 
 test("worksheet page carries the approved copy and the privacy link", () => {
   assert.match(worksheet, /Your Year in Seven Pictures<\/h1>/);
+  assert.match(worksheet, /your-year-in-seven-pictures-page-1\.jpg/);
   assert.match(worksheet, /choose seven moments worth remembering/);
   assert.match(worksheet, /send one short <span className="nowrap">follow-up\.<\/span>/);
   assert.match(worksheet, /href="\/privacy-policy\/"/);

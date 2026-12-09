@@ -176,3 +176,46 @@
   margin: 0.6rem 0 0;
   text-transform: uppercase;
 }
+
+/* ── Worksheet page: intro + page-1 thumbnail left, form right ── */
+
+.worksheet-grid {
+  grid-template-areas:
+    "text form"
+    "thumb form";
+  grid-template-rows: auto 1fr;
+  row-gap: clamp(1.75rem, 3vw, 2.25rem);
+}
+
+.worksheet-text { grid-area: text; }
+.worksheet-form { grid-area: form; }
+.worksheet-thumb { grid-area: thumb; }
+
+.worksheet-thumb-img {
+  border-radius: 2px;
+  display: block;
+  filter:
+    drop-shadow(0 6px 24px rgba(32, 43, 65, 0.40))
+    drop-shadow(0 2px 8px rgba(32, 43, 65, 0.20));
+  height: auto;
+  width: 220px;
+}
+
+/* Same breakpoint at which globals.css stacks .lead-grid into one column. */
+@media (max-width: 900px) {
+  .worksheet-grid {
+    grid-template-areas:
+      "text"
+      "form"
+      "thumb";
+    grid-template-rows: auto;
+  }
+
+  .worksheet-form {
+    padding-top: 0;
+  }
+
+  .worksheet-thumb-img {
+    width: 180px;
+  }
+}
