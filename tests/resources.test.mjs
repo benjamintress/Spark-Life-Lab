@@ -1,0 +1,47 @@
+import assert from "node:assert/strict";
+import { readFileSync } from "node:fs";
+import { join } from "node:path";
+import test from "node:test";
+
+const read = (path) => readFileSync(join(process.cwd(), path), "utf8");
+
+const index = read("app/resources/page.tsx");
+const worksheet = read("app/resources/your-year-in-seven-pictures/page.tsx");
+const download = read("app/resources/your-year-in-seven-pictures/download/page.tsx");
+const clarity = read("app/resources/midlife-clarity-check/page.tsx");
+const config = read("lib/year-in-seven-pictures.ts");
+const form = read("components/year-in-seven-pictures-kit-form.tsx");
+const nav = read("data/site.ts") + read("components/site-header.tsx");
+
+test("resources index lists the two resources and stays out of navigation", () => {
+  assert.match(index, /title: "Midlife Clarity Check"/);
+  assert.match(index, /title: "Your Year in Seven Pictures"/);
+  assert.match(index, /\/resources\/midlife-clarity-check\//);
+  assert.match(index, /WORKSHEET_PAGE/);
+  assert.doesNotMatch(nav, /href: "\/resources\/"/);
+});
+
+test("worksheet page carries the approved copy and the privacy link", () => {
+  assert.match(worksheet, /Your Year in Seven Pictures<\/h1>/);
+  assert.match(worksheet, /choose seven moments worth remembering/);
+  assert.match(worksheet, /send one short <span className="nowrap">follow-up\.<\/span>/);
+  assert.match(worksheet, /href="\/privacy-policy\/"/);
+  assert.match(config, /buttonLabel: "Send me the worksheet"/);
+  assert.match(config, /Click the link inside to confirm your email and get the worksheet\./);
+  // Same field and button styles as the homepage Clarity Check form.
+  assert.match(form, /sll-midlife-kit-form sll-worksheet-kit-form/);
+});
+
+test("download page is hidden, has no timed redirect and links home", () => {
+  assert.match(download, /noindex: true/);
+  assert.match(download, /Your worksheet is ready/);
+  assert.match(download, /Download the worksheet \(PDF\)/);
+  assert.match(download, /Continue to the SparkLifeLab homepage/);
+  assert.doesNotMatch(download, /setTimeout|http-equiv|refresh|AutoDownload/i);
+  assert.match(read("next.config.ts"), /SparkLifeLab-Your-Year-in-Seven-Pictures\.pdf[\s\S]*X-Robots-Tag/);
+});
+
+test("Clarity Check resource page reuses the homepage signup", () => {
+  assert.match(clarity, /<ClarityCheckCard \/>/);
+  assert.match(read("app/page.tsx"), /<ClarityCheckCard \/>/);
+});

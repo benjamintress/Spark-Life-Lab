@@ -1,59 +1,63 @@
 import type { Metadata } from "next";
-import { PageHero } from "@/components/page-hero";
-import { Reveal } from "@/components/motion/reveal";
+import Link from "next/link";
 import { BreadcrumbJsonLd } from "@/components/breadcrumb-jsonld";
-import { resourceThemes } from "@/data/site";
 import { pageMetadata } from "@/lib/seo";
+import { WORKSHEET_PAGE } from "@/lib/year-in-seven-pictures";
+import "./resources.css"; // Page-scoped styles for /resources/ and its resource pages.
 
-// The Library is still being assembled and is not linked from the site
-// navigation ("Resources and Contact are deferred at launch" — data/site.ts).
-// It stays noindex, and out of sitemap.xml, until real essays are published,
-// so a placeholder page does not enter the index as thin content.
+// ─── Resources index ─────────────────────────────────────────────────────────
+// A simple listing of the free resources. Not in the main navigation yet, and kept noindex (out of sitemap.xml)
+// while it lists only two items; each resource page is indexable on its own. Add a card per new resource.
+// (Replaces the earlier placeholder "Library" page, Dec 2026.)
 
 export const metadata: Metadata = pageMetadata({
-  title: "Midlife Clarity Resources",
+  title: "Free Resources",
   description:
-    "Essays and reflection resources on midlife clarity, purpose, values, and identity change. Published by SparkLifeLab.",
+    "Free reflection resources from SparkLifeLab: the Midlife Clarity Check and the Your Year in Seven Pictures worksheet.",
   path: "/resources/",
-  ogTitle: "Midlife Clarity Resources — SparkLifeLab",
-  ogDescription:
-    "A slowly-built library of essays and resources on midlife clarity, purpose, and identity. By the SparkLifeLab team.",
   noindex: true,
 });
+
+const resources = [
+  {
+    title: "Midlife Clarity Check",
+    description:
+      "A short self-reflection to help you understand where you are and what you might want to change.",
+    href: "/resources/midlife-clarity-check/",
+  },
+  {
+    title: "Your Year in Seven Pictures",
+    description:
+      "A two-page worksheet with seven prompts to help you look back on your year and decide what to carry forward.",
+    href: WORKSHEET_PAGE,
+  },
+];
 
 export default function ResourcesPage() {
   return (
     <>
       <BreadcrumbJsonLd page="Resources" href="/resources/" />
-      <main>
-        <PageHero
-          variant="library"
-          eyebrow="The Library"
-          title="The questions midlife asks quietly."
-          intro="A slowly-built collection of essays for people walking the threshold. We are gathering the source material now — what arrives here will be unhurried, considered, and honest."
-        />
+      <main className="resources-page">
+        <section className="resources-section">
+          <div className="resources-inner">
+            <p className="eyebrow">Resources</p>
+            <h1 className="resources-title">Free resources</h1>
 
-        <p className="brand-context">
-          SparkLifeLab · Midlife clarity coaching — Essays &amp; resources
-        </p>
-
-        <Reveal as="section" className="section">
-          <div className="section-inner">
-            <p className="eyebrow">Themes we are tending</p>
-            <h2>The essays we are quietly preparing.</h2>
-            <div className="theme-grid">
-              {resourceThemes.map((theme) => (
-                <article className="essay-theme" key={theme}>
-                  <h3>{theme}</h3>
-                  <p>
-                    Essays on this theme will arrive when they are ready — written
-                    in our own voice, drawn from our own crossing.
-                  </p>
-                </article>
+            <ul className="resources-list">
+              {resources.map((resource) => (
+                <li key={resource.href}>
+                  <Link className="resource-card" href={resource.href}>
+                    <h2 className="resource-card-title">{resource.title}</h2>
+                    <p className="resource-card-text">{resource.description}</p>
+                    <span className="resource-card-link" aria-hidden="true">
+                      Learn more →
+                    </span>
+                  </Link>
+                </li>
               ))}
-            </div>
+            </ul>
           </div>
-        </Reveal>
+        </section>
       </main>
     </>
   );

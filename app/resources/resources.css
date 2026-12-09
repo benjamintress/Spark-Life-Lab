@@ -1,0 +1,178 @@
+/* ===== Resources index and resource pages (Dec 2026) =====
+   Page-scoped: imported only by /resources/ and its resource pages. The signup band reuses the homepage
+   .section-lead / .lead-grid layout and the .sll-midlife-kit-form field and button styles from globals.css. */
+
+/* ── Index ── */
+
+.resources-page {
+  background: var(--page-bg);
+}
+
+.resources-section {
+  padding: clamp(5rem, 9vw, 8rem) max(5vw, 1.5rem) clamp(5.5rem, 10vw, 8.5rem);
+}
+
+.resources-inner {
+  margin: 0 auto;
+  max-width: 900px;
+}
+
+.resources-title {
+  font-size: clamp(2.4rem, 5vw, 3.4rem);
+  margin-bottom: clamp(2.25rem, 4vw, 3rem);
+}
+
+.resources-list {
+  display: grid;
+  gap: clamp(1.25rem, 2.5vw, 1.75rem);
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.resources-list > li {
+  display: flex;
+}
+
+.resource-card {
+  background: var(--white);
+  border: 1px solid var(--line);
+  border-radius: 4px;
+  box-shadow: var(--shadow-soft);
+  color: inherit;
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  padding: clamp(1.75rem, 3vw, 2.25rem);
+  text-decoration: none;
+  transition: border-color var(--t-quick), box-shadow var(--t-quick), transform var(--t-quick);
+}
+
+.resource-card:hover,
+.resource-card:focus-visible {
+  border-color: var(--line-strong);
+  box-shadow: var(--shadow);
+  transform: translateY(-2px);
+}
+
+.resource-card:focus-visible {
+  outline: 2px solid var(--ember);
+  outline-offset: 3px;
+}
+
+.resource-card-title {
+  color: var(--navy);
+  font-size: clamp(1.6rem, 2.4vw, 1.95rem);
+  margin-bottom: 0.75rem;
+}
+
+.resource-card-text {
+  color: var(--mid-navy);
+  font-size: 1.1rem;
+  line-height: 1.7;
+  margin-bottom: 1.5rem;
+}
+
+.resource-card-link {
+  color: var(--navy);
+  font-size: 1rem;
+  font-weight: 500;
+  letter-spacing: 0.02em;
+  margin-top: auto;
+}
+
+@media (max-width: 720px) {
+  .resources-list {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .resource-card {
+    transition: none;
+  }
+
+  .resource-card:hover,
+  .resource-card:focus-visible {
+    transform: none;
+  }
+}
+
+/* ── Signup band (worksheet page and Clarity Check page) ── */
+
+/* The band fills the page down to the footer, so a short page never shows an empty Paper strip. */
+.resource-lead-page {
+  background: var(--mid-navy);
+  display: flex;
+  flex-direction: column;
+}
+
+.resource-lead-page > .section-lead {
+  align-items: center;
+  display: flex;
+  flex: 1;
+}
+
+.resource-form-note .nowrap {
+  white-space: nowrap;
+}
+
+/* The homepage section uses an h2; these pages use the same size for their h1 so the band reads identically. */
+.resource-lead-title {
+  color: var(--white);
+  font-size: clamp(2.05rem, 3vw, 2.85rem);
+  margin-bottom: 1.25rem;
+}
+
+.resource-lead-intro {
+  margin-bottom: 0;
+}
+
+.resource-form {
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+  /* Line the form up with the heading rather than the eyebrow on desktop. */
+  padding-top: clamp(0rem, 3vw, 2.6rem);
+}
+
+/* One field instead of two: reserve less space while Kit's script loads. */
+.sll-worksheet-kit-form {
+  min-height: 112px;
+}
+
+.resource-form-note {
+  color: rgba(255, 255, 255, 0.72);
+  font-size: 1.02rem;
+  line-height: 1.6;
+  margin: 0.25rem 0 0;
+}
+
+.resource-form-note a {
+  color: var(--white);
+  text-decoration: underline;
+  text-decoration-color: rgba(255, 255, 255, 0.45);
+  text-underline-offset: 0.2em;
+  white-space: nowrap;
+}
+
+.resource-form-note a:hover,
+.resource-form-note a:focus-visible {
+  text-decoration-color: var(--ember);
+}
+
+/* Form preview (only while no Kit form UID is set) */
+.sll-worksheet-kit-form[data-preview="true"] .formkit-input:disabled,
+.sll-worksheet-kit-form[data-preview="true"] .formkit-submit:disabled {
+  cursor: not-allowed !important;
+  opacity: 1;
+}
+
+.worksheet-form-preview-note {
+  color: rgba(255, 255, 255, 0.55);
+  font-size: 0.85rem;
+  letter-spacing: 0.06em;
+  margin: 0.6rem 0 0;
+  text-transform: uppercase;
+}

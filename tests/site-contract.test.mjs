@@ -295,8 +295,9 @@ test("publishes canonical metadata and only indexable sitemap routes", () => {
   assert.match(sitemap, /path:\s*"\/cookie-policy\/"/);
   assert.doesNotMatch(sitemap, /path:\s*"\/legal-note\/"/);
   assert.doesNotMatch(sitemap, /path:\s*"\/identity-lab\/waitlist\/"/);
-  // The essay library is still a placeholder and stays noindex until published.
+  // The resources index stays noindex (out of navigation); the download page is hidden.
   assert.doesNotMatch(sitemap, /path:\s*"\/resources\/"/);
+  assert.doesNotMatch(sitemap, /\/resources\/your-year-in-seven-pictures\/download\//);
   assert.doesNotMatch(sitemap, /vercel\.app/);
 
   const robots = read("app/robots.ts");
