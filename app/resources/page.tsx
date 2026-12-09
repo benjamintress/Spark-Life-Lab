@@ -22,13 +22,13 @@ const resources = [
   {
     title: "Midlife Clarity Check",
     description:
-      "A short self-reflection to help you understand where you are and what you might want to change.",
+      "Your life works on paper, but something no longer quite fits? Six questions help you see where you stand and what deserves your attention next.",
     href: "/resources/midlife-clarity-check/",
   },
   {
     title: "Your Year in Seven Pictures",
     description:
-      "A two-page worksheet with seven prompts to help you look back on your year and decide what to carry forward.",
+      "Most year-end reviews ask what you achieved. This one asks what you loved, and what you want more of next year.",
     href: WORKSHEET_PAGE,
   },
 ];
