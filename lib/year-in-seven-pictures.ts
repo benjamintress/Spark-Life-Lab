@@ -13,11 +13,11 @@ export const WORKSHEET_PDF = {
   fileName: "SparkLifeLab-Your-Year-in-Seven-Pictures.pdf",
 };
 
-// The dedicated Kit form. Leave KIT_FORM_UID empty until the form exists in Kit: the page then shows a
+// The dedicated Kit form (UID 4e25af6c1b, Dec 2026). If uid is ever emptied, the page shows a
 // non-working preview of the form (same styling) so the layout can be reviewed. Do not publish with it empty.
 // In Kit, the form's embed code reads: <script async data-uid="XXXXXXXXXX" src="https://sparklifelab.kit.com/XXXXXXXXXX/index.js">
 export const WORKSHEET_KIT_FORM = {
-  uid: "",
+  uid: "4e25af6c1b",
   buttonLabel: "Send me the worksheet",
   emailLabel: "Email address",
   successMessage:

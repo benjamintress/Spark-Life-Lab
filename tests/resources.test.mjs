@@ -1,5 +1,5 @@
 import assert from "node:assert/strict";
-import { readFileSync } from "node:fs";
+import { existsSync, readFileSync } from "node:fs";
 import { join } from "node:path";
 import test from "node:test";
 
@@ -28,6 +28,8 @@ test("worksheet page carries the approved copy and the privacy link", () => {
   assert.match(worksheet, /href="\/privacy-policy\/"/);
   assert.match(config, /buttonLabel: "Send me the worksheet"/);
   assert.match(config, /Click the link inside to confirm your email and get the worksheet\./);
+  assert.match(config, /uid: "4e25af6c1b"/);
+  assert.match(form, /https:\/\/sparklifelab\.kit\.com\/\$\{uid\}\/index\.js/);
   // Same field and button styles as the homepage Clarity Check form.
   assert.match(form, /sll-midlife-kit-form sll-worksheet-kit-form/);
 });
@@ -38,6 +40,7 @@ test("download page is hidden, has no timed redirect and links home", () => {
   assert.match(download, /Download the worksheet \(PDF\)/);
   assert.match(download, /Continue to the SparkLifeLab homepage/);
   assert.doesNotMatch(download, /setTimeout|http-equiv|refresh|AutoDownload/i);
+  assert.ok(existsSync(join(process.cwd(), "public/downloads/SparkLifeLab-Your-Year-in-Seven-Pictures.pdf")), "worksheet PDF must be in public/downloads");
   assert.match(read("next.config.ts"), /SparkLifeLab-Your-Year-in-Seven-Pictures\.pdf[\s\S]*X-Robots-Tag/);
 });
 
