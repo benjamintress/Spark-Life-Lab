@@ -137,10 +137,17 @@
   padding-top: clamp(0rem, 3vw, 2.6rem);
 }
 
-/* Reserve the Kit form's real height (first name + email + button, measured live on 10 Dec 2026: 186px at
-   390px and desktop widths) so the page does not move while Kit's script loads. Re-measure if fields change. */
-.sll-worksheet-kit-form {
+/* Reserve the Kit form's real height so the page does not move while Kit's script loads. Measured live on
+   10 Dec 2026 (first name + email + button): 186px, or 207px below 350px where the button label wraps.
+   Overrides the homepage form's breakpoints, which wrap at different widths. Re-measure if fields change. */
+.sll-midlife-kit-form.sll-worksheet-kit-form {
   min-height: 186px;
+}
+
+@media (max-width: 349px) {
+  .sll-midlife-kit-form.sll-worksheet-kit-form {
+    min-height: 207px;
+  }
 }
 
 .resource-form-note {

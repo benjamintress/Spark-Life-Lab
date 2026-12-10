@@ -2693,9 +2693,18 @@ html.ember-cursor-active * {
   margin: 0;
 }
 
+/* Reserve the Kit form's real height so the section does not move while Kit's script loads.
+   Measured live on 10 Dec 2026 (first name + email + button): 186px when the button label fits on one line,
+   207px when it wraps: up to 465px and 901–1086px wide (rules below keep a 4px margin). Re-measure if fields change. */
 .sll-midlife-kit-form {
-  min-height: 174px;
+  min-height: 186px;
   width: 100%;
+}
+
+@media (max-width: 469px), (min-width: 901px) and (max-width: 1089px) {
+  .sll-midlife-kit-form {
+    min-height: 207px;
+  }
 }
 
 .sll-midlife-kit-form .formkit-form,
