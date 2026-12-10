@@ -6,7 +6,8 @@ import { WORKSHEET_PDF } from "@/lib/year-in-seven-pictures";
 // ─── Your Year in Seven Pictures — download page ─────────────────────────────
 // Where Kit sends readers after they confirm their email. Hidden: noindex, not in the sitemap or navigation, and the
 // PDF itself is served with an X-Robots-Tag: noindex header (next.config.ts). No automatic download and no timed
-// redirect — the reader starts the download and chooses when to move on. Reuses the calm single-column styles of
+// redirect. The button opens the PDF in a new tab (served inline, see next.config.ts), so readers can view, save or
+// print it with their browser's own controls, and this page stays open with its homepage link. Reuses the calm single-column styles of
 // the waitlist-confirmed and Identity Lab overview pages.
 
 export const metadata: Metadata = pageMetadata({
@@ -29,8 +30,14 @@ export default function YearInSevenPicturesDownloadPage() {
           </p>
 
           <p className="waitlist-confirmed-cta">
-            <a className="button button-primary" href={WORKSHEET_PDF.href} download={WORKSHEET_PDF.fileName}>
-              Download the worksheet (PDF)
+            <a
+              className="button button-primary"
+              href={WORKSHEET_PDF.href}
+              target="_blank"
+              rel="noopener"
+              aria-label="Open the worksheet (PDF, opens in a new tab)"
+            >
+              Open the worksheet (PDF)
             </a>
           </p>
 

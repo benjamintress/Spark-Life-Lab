@@ -42,7 +42,10 @@ test("worksheet page carries the approved copy and the privacy link", () => {
 test("download page is hidden, has no timed redirect and links home", () => {
   assert.match(download, /noindex: true/);
   assert.match(download, /Your worksheet is ready/);
-  assert.match(download, /Download the worksheet \(PDF\)/);
+  assert.match(download, /Open the worksheet \(PDF\)/);
+  assert.match(download, /target="_blank"/);
+  assert.doesNotMatch(download, /\sdownload=/);
+  assert.match(read("next.config.ts"), /Content-Disposition", value: 'inline;/);
   assert.match(download, /Continue to the SparkLifeLab homepage/);
   assert.doesNotMatch(download, /setTimeout|http-equiv|refresh|AutoDownload/i);
   assert.ok(existsSync(join(process.cwd(), "public/downloads/SparkLifeLab-Your-Year-in-Seven-Pictures.pdf")), "worksheet PDF must be in public/downloads");
