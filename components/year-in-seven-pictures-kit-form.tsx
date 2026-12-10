@@ -4,19 +4,23 @@ import { useEffect, useRef } from "react";
 import { WORKSHEET_KIT_FORM } from "@/lib/year-in-seven-pictures";
 
 // Signup for "Your Year in Seven Pictures". Styled exactly like the homepage Midlife Clarity Check form: it carries
-// the same .sll-midlife-kit-form class, so the fields, button, spacing and mobile layout come from the same CSS.
+// the same .sll-midlife-kit-form class, so the fields, button, spacing, reserved height and mobile layout come from the
+// same CSS. Like the homepage form it has two fields: an optional first name above the required email address.
 //
-// The email label, the button text and the after-submit message are also set here, so the page reads as approved
+// The field labels, the button text and the after-submit message are also set here, so the page reads as approved
 // even if the Kit form's own settings drift. Set the same texts in Kit too (Kit shows them before this script runs).
 
-function normalizeKitForm(container: HTMLDivElement) {
-  const { emailLabel, buttonLabel, successMessage } = WORKSHEET_KIT_FORM;
+function setInputLabel(input: HTMLInputElement | null, label: string) {
+  if (!input) return;
+  if (input.placeholder !== label) input.placeholder = label;
+  if (input.getAttribute("aria-label") !== label) input.setAttribute("aria-label", label);
+}
 
-  const email = container.querySelector<HTMLInputElement>('input[name="email_address"]');
-  if (email) {
-    if (email.placeholder !== emailLabel) email.placeholder = emailLabel;
-    if (email.getAttribute("aria-label") !== emailLabel) email.setAttribute("aria-label", emailLabel);
-  }
+function normalizeKitForm(container: HTMLDivElement) {
+  const { firstNameLabel, emailLabel, buttonLabel, successMessage } = WORKSHEET_KIT_FORM;
+
+  setInputLabel(container.querySelector<HTMLInputElement>('input[name="fields[first_name]"]'), firstNameLabel);
+  setInputLabel(container.querySelector<HTMLInputElement>('input[name="email_address"]'), emailLabel);
 
   const buttonText = container.querySelector<HTMLSpanElement>(".formkit-submit > span");
   if (buttonText && buttonText.textContent !== buttonLabel) buttonText.textContent = buttonLabel;
@@ -71,11 +75,21 @@ export function YearInSevenPicturesKitForm() {
 
 // Shown only while no Kit form UID is set. Same markup classes as a Kit embed, so it renders with the live styles.
 function FormPreview() {
-  const { emailLabel, buttonLabel } = WORKSHEET_KIT_FORM;
+  const { firstNameLabel, emailLabel, buttonLabel } = WORKSHEET_KIT_FORM;
   return (
     <div className="sll-midlife-kit-form sll-worksheet-kit-form" data-preview="true">
       <form className="formkit-form" onSubmit={(event) => event.preventDefault()} aria-label="Form preview">
         <div className="formkit-fields">
+          <div className="formkit-field">
+            <input
+              className="formkit-input"
+              type="text"
+              name="fields[first_name]"
+              placeholder={firstNameLabel}
+              aria-label={firstNameLabel}
+              disabled
+            />
+          </div>
           <div className="formkit-field">
             <input
               className="formkit-input"

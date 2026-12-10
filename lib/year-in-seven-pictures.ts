@@ -19,6 +19,7 @@ export const WORKSHEET_PDF = {
 export const WORKSHEET_KIT_FORM = {
   uid: "4e25af6c1b",
   buttonLabel: "Send me the worksheet",
+  firstNameLabel: "First name", // optional Kit first-name field (added 10 Dec 2026), shown above the email field
   emailLabel: "Email address",
   successMessage:
     "Check your inbox for an email from SparkLifeLab. Click the link inside to confirm your email and get the worksheet.",

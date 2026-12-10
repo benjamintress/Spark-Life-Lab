@@ -35,6 +35,10 @@ test("worksheet page carries the approved copy and the privacy link", () => {
   assert.match(config, /Click the link inside to confirm your email and get the worksheet\./);
   assert.match(config, /uid: "4e25af6c1b"/);
   assert.match(form, /https:\/\/sparklifelab\.kit\.com\/\$\{uid\}\/index\.js/);
+  // First name (optional) above email, labelled like the homepage form; same reserved height (no override).
+  assert.match(config, /firstNameLabel: "First name"/);
+  assert.match(form, /input\[name="fields\[first_name\]"\]/);
+  assert.doesNotMatch(read("app/resources/resources.css"), /\.sll-worksheet-kit-form\s*\{[^}]*min-height/);
   // Same field and button styles as the homepage Clarity Check form.
   assert.match(form, /sll-midlife-kit-form sll-worksheet-kit-form/);
 });

@@ -137,11 +137,6 @@
   padding-top: clamp(0rem, 3vw, 2.6rem);
 }
 
-/* One field instead of two: reserve less space while Kit's script loads. */
-.sll-worksheet-kit-form {
-  min-height: 112px;
-}
-
 .resource-form-note {
   color: rgba(255, 255, 255, 0.72);
   font-size: 1.02rem;
