@@ -137,6 +137,12 @@
   padding-top: clamp(0rem, 3vw, 2.6rem);
 }
 
+/* Reserve the Kit form's real height (first name + email + button, measured live on 10 Dec 2026: 186px at
+   390px and desktop widths) so the page does not move while Kit's script loads. Re-measure if fields change. */
+.sll-worksheet-kit-form {
+  min-height: 186px;
+}
+
 .resource-form-note {
   color: rgba(255, 255, 255, 0.72);
   font-size: 1.02rem;

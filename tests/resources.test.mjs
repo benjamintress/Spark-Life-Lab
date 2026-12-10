@@ -38,7 +38,7 @@ test("worksheet page carries the approved copy and the privacy link", () => {
   // First name (optional) above email, labelled like the homepage form; same reserved height (no override).
   assert.match(config, /firstNameLabel: "First name"/);
   assert.match(form, /input\[name="fields\[first_name\]"\]/);
-  assert.doesNotMatch(read("app/resources/resources.css"), /\.sll-worksheet-kit-form\s*\{[^}]*min-height/);
+  assert.match(read("app/resources/resources.css"), /\.sll-worksheet-kit-form\s*\{\s*min-height:\s*186px/);
   // Same field and button styles as the homepage Clarity Check form.
   assert.match(form, /sll-midlife-kit-form sll-worksheet-kit-form/);
 });
