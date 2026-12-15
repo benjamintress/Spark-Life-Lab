@@ -1,5 +1,4 @@
 import type { Metadata } from "next";
-import Link from "next/link";
 import { pageMetadata } from "@/lib/seo";
 import "./newsletter-confirmed.css";
 
@@ -33,9 +32,7 @@ export default function NewsletterConfirmedPage() {
         <div className="waitlist-confirmed-inner">
 
           {/* The genuine SparkLifeLab spark (brand asset), coloured via CSS mask. */}
-          <span className="newsletter-confirmed-mark" aria-hidden="true">
-            <span className="newsletter-confirmed-spark" />
-          </span>
+          <span className="newsletter-confirmed-spark" aria-hidden="true" />
 
           <p className="eyebrow">The SparkLifeLab Newsletter</p>
           <h1 className="waitlist-confirmed-title">Welcome to Life in&nbsp;Full!</h1>
@@ -77,12 +74,6 @@ export default function NewsletterConfirmedPage() {
             <p className="newsletter-confirmed-names">Bärbel, Gunther, and Scott</p>
             <p className="newsletter-confirmed-role">Co-founders of SparkLifeLab</p>
           </div>
-
-          <p className="newsletter-confirmed-back">
-            <Link className="button-text" href="/">
-              Back to SparkLifeLab
-            </Link>
-          </p>
 
         </div>
       </section>

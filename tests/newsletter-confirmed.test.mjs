@@ -26,8 +26,10 @@ test("newsletter confirmation page carries the approved copy and links", () => {
   assert.match(page, />\s*Explore our newsletter\s*</);
   assert.match(page, /Bärbel, Gunther, and Scott/);
   assert.match(page, /Co-founders of SparkLifeLab/);
-  assert.match(page, /href="\/"[\s\S]*Back to SparkLifeLab/);
-  assert.match(read("app/newsletter-confirmed/newsletter-confirmed.css"), /\/images\/sparklifelab-spark\.png/);
+  assert.doesNotMatch(page, /Back to SparkLifeLab|newsletter-confirmed-back/);
+  const css = read("app/newsletter-confirmed/newsletter-confirmed.css");
+  assert.match(css, /\/images\/sparklifelab-spark\.png/);
+  assert.doesNotMatch(css, /newsletter-confirmed-mark|border-radius/);
 });
 
 test("newsletter confirmation page holds no form or subscription logic", () => {

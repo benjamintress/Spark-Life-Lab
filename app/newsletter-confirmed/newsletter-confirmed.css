@@ -1,27 +1,18 @@
 /* ===== Life in Full — newsletter confirmation page (hidden) =====
    Builds on the shared .waitlist-confirmed-* single-column styles in
    globals.css. Adds only the brand spark, the confirmed status line and the
-   founders' sign-off. */
+   founders' sign-off, which ends the page. */
 
-/* Brand spark in a soft Cream disc — the genuine asset, coloured via mask. */
-.newsletter-confirmed-mark {
-  align-items: center;
-  background: var(--cream);
-  border-radius: 50%;
-  display: flex;
-  height: clamp(3.75rem, 6vw, 4.5rem);
-  justify-content: center;
-  margin-bottom: clamp(1.75rem, 3.5vw, 2.25rem);
-  width: clamp(3.75rem, 6vw, 4.5rem);
-}
-
+/* Brand spark directly on the page background — the genuine asset, coloured
+   via mask. aspect-ratio keeps the asset's own 810 x 974 proportions. */
 .newsletter-confirmed-spark {
+  aspect-ratio: 810 / 974;
   background-color: var(--ember);
   display: block;
-  height: 54%;
+  height: clamp(2.25rem, 3.5vw, 2.6rem);
+  margin-bottom: clamp(1.5rem, 3vw, 2rem);
   -webkit-mask: url("/images/sparklifelab-spark.png") center / contain no-repeat;
   mask: url("/images/sparklifelab-spark.png") center / contain no-repeat;
-  width: 54%;
 }
 
 /* "Your subscription is confirmed." with a quiet outlined check */
@@ -73,12 +64,6 @@
   line-height: 1.5;
   margin: 0.4rem 0 0;
   text-transform: uppercase;
-}
-
-.newsletter-confirmed-back {
-  border-top: 1px solid var(--line);
-  margin: clamp(2.5rem, 4.5vw, 3rem) 0 0;
-  padding-top: clamp(1.5rem, 3vw, 1.9rem);
 }
 
 @media (max-width: 480px) {
