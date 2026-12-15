@@ -1,0 +1,88 @@
+/* ===== Life in Full — newsletter confirmation page (hidden) =====
+   Builds on the shared .waitlist-confirmed-* single-column styles in
+   globals.css. Adds only the brand spark, the confirmed status line and the
+   founders' sign-off. */
+
+/* Brand spark in a soft Cream disc — the genuine asset, coloured via mask. */
+.newsletter-confirmed-mark {
+  align-items: center;
+  background: var(--cream);
+  border-radius: 50%;
+  display: flex;
+  height: clamp(3.75rem, 6vw, 4.5rem);
+  justify-content: center;
+  margin-bottom: clamp(1.75rem, 3.5vw, 2.25rem);
+  width: clamp(3.75rem, 6vw, 4.5rem);
+}
+
+.newsletter-confirmed-spark {
+  background-color: var(--ember);
+  display: block;
+  height: 54%;
+  -webkit-mask: url("/images/sparklifelab-spark.png") center / contain no-repeat;
+  mask: url("/images/sparklifelab-spark.png") center / contain no-repeat;
+  width: 54%;
+}
+
+/* "Your subscription is confirmed." with a quiet outlined check */
+.newsletter-confirmed-status {
+  align-items: center;
+  color: var(--navy);
+  display: flex;
+  font-size: clamp(1.15rem, 1.4vw, 1.25rem);
+  font-weight: 500;
+  gap: 0.6rem;
+  line-height: 1.5;
+  margin: 0 0 clamp(1.25rem, 2.5vw, 1.5rem);
+}
+
+.newsletter-confirmed-check {
+  fill: none;
+  flex: 0 0 auto;
+  height: 1.35em;
+  stroke: var(--ember);
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  stroke-width: 1.6;
+  width: 1.35em;
+}
+
+.newsletter-confirmed-cta {
+  margin-top: clamp(1.75rem, 3.5vw, 2.25rem);
+}
+
+/* Founders' sign-off — serif italic names, small caps-style role line */
+.newsletter-confirmed-signoff {
+  margin: clamp(2.75rem, 5vw, 3.5rem) 0 0;
+}
+
+.newsletter-confirmed-names {
+  color: var(--mid-navy);
+  font-family: var(--serif);
+  font-size: clamp(1.3rem, 2vw, 1.5rem);
+  font-style: italic;
+  line-height: 1.4;
+  margin: 0;
+}
+
+.newsletter-confirmed-role {
+  color: var(--mid-navy);
+  font-size: 0.8rem;
+  font-weight: 500;
+  letter-spacing: 0.14em;
+  line-height: 1.5;
+  margin: 0.4rem 0 0;
+  text-transform: uppercase;
+}
+
+.newsletter-confirmed-back {
+  border-top: 1px solid var(--line);
+  margin: clamp(2.5rem, 4.5vw, 3rem) 0 0;
+  padding-top: clamp(1.5rem, 3vw, 1.9rem);
+}
+
+@media (max-width: 480px) {
+  .newsletter-confirmed-cta .button {
+    width: 100%;
+  }
+}

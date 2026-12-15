@@ -9,6 +9,7 @@ export const dynamic = "force-static";
 //   /legal-note/             — noindex
 //   /resources/              — noindex while it lists only a few items (not in navigation)
 //   the worksheet download page (under /resources/) — post-confirmation only, noindex
+//   /newsletter-confirmed/   — Life in Full double opt-in landing page, noindex
 //   /impressum/, /clarity-check/, /terms-of-use/ — 308 redirects
 //
 // `lastModified` is the date each route's content last actually changed in
